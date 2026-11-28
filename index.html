@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOKKO — дорожно-строительное предприятие</title>
+<meta name="description" content="ВОККО — дорожно-строительное предприятие, работает с 2011 года: дорожная разметка, знаки и светофоры, наружное освещение, уплотнение грунта, сети для камер.">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js");</script>
+<style>
+  :root {
+    --asphalt: #25282b;
+    --asphalt-2: #33373b;
+    --brand: #3fbef0;        /* основной цвет Vokko */
+    --brand-light: #7fd3f5;
+    --line: #f5f4ef;
+    --concrete: #e4e3dd;
+    --ink: #1c1e20;
+    --muted: #5d6166;
+    --head: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
+    --body: "IBM Plex Sans", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+  body { margin: 0; font-family: var(--body); font-size: 1.0625rem; line-height: 1.6; color: var(--ink); background: var(--line); }
+  h1, h2, h3 { font-family: var(--head); font-weight: 700; line-height: 1.05; margin: 0; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+  .wrap { width: min(1100px, 100% - 2.5rem); margin-inline: auto; }
+  .eyebrow { font-family: var(--head); font-weight: 600; font-size: 1.05rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brand); margin: 0 0 1rem; display: flex; align-items: center; gap: 0.8rem; }
+  .eyebrow::before { content: ""; width: 2.5rem; height: 3px; background: var(--brand); }
+
+  /* Шапка */
+  header { position: sticky; top: 0; z-index: 10; background: var(--asphalt); color: var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 3.5rem; gap: 1rem; }
+  .logo { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+  .logo-img { height: 2.2rem; width: auto; display: block; }
+  .logo-word { font-family: var(--head); font-weight: 700; font-size: 1.6rem; letter-spacing: 0.06em; }
+  nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+  nav a { text-decoration: none; font-weight: 500; padding: 0.25rem 0; border-bottom: 2px solid transparent; }
+  nav a:hover { border-bottom-color: var(--brand); }
+
+  /* Главный экран */
+  .hero {
+    min-height: min(88vh, 780px);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    color: var(--line);
+    background:
+      linear-gradient(to top, #25282b 0%, rgba(37,40,43,0.88) 30%, rgba(37,40,43,0.45) 65%, rgba(37,40,43,0.2) 100%),
+      url("images/hero.jpg") center / cover no-repeat,
+      radial-gradient(ellipse at 75% 20%, rgba(63,190,240,0.28), transparent 60%),
+      #25282b;
+  }
+  .hero .wrap { padding-top: 6rem; }
+  .hero h1 { font-size: clamp(2.8rem, 7.5vw, 5.6rem); max-width: 15ch; letter-spacing: -0.01em; }
+  .hero p.sub { max-width: 54ch; margin: 1.25rem 0 2rem; color: #d3d3ce; font-size: 1.2rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; padding-bottom: 3.5rem; }
+  .btn { display: inline-block; padding: 0.8rem 1.5rem; font-weight: 600; text-decoration: none; border: 2px solid var(--brand); border-radius: 2px; transition: background 0.2s; }
+  .btn.primary { background: var(--brand); color: var(--ink); }
+  .btn.primary:hover { background: var(--brand-light); border-color: var(--brand-light); }
+  .btn.ghost { color: var(--line); }
+  .btn.ghost:hover { background: rgba(63,190,240,0.18); }
+  .centerline { height: 10px; background: repeating-linear-gradient(90deg, var(--brand) 0 56px, transparent 56px 100px); }
+
+  /* Анимации */
+  .rise { opacity: 0; transform: translateY(28px); animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; animation-delay: var(--d, 0s); }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; transition-delay: var(--d, 0s); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .rise, .js .reveal { opacity: 1; transform: none; animation: none; transition: none; }
+    .swap .pic, .swap .pbody { animation: none !important; }
+  }
+
+  /* Секции */
+  section { padding: 4.5rem 0; }
+  section h2 { font-size: clamp(2.1rem, 5vw, 3.3rem); margin-bottom: 1rem; }
+  .lead { max-width: 62ch; color: var(--muted); margin: 0 0 2.5rem; font-size: 1.15rem; }
+
+  /* Что мы делаем: переключатель услуг */
+  .svc-ui { display: grid; grid-template-columns: minmax(230px, 310px) 1fr; gap: 2.5rem; align-items: start; }
+  .tablist { position: relative; display: flex; flex-direction: column; border-left: 2px solid var(--concrete); }
+  .tab {
+    font: inherit; font-family: var(--head); font-weight: 700; font-size: 1.55rem; line-height: 1.1;
+    text-align: left; color: var(--muted); background: none; border: 0; border-left: 4px solid transparent; margin-left: -2px;
+    padding: 1.05rem 1.25rem; cursor: pointer; transition: color 0.2s, background 0.2s;
+  }
+  .tab:hover { color: var(--ink); background: rgba(63,190,240,0.07); }
+  .tab[aria-selected="true"] { color: var(--ink); border-left-color: var(--brand); background: rgba(63,190,240,0.13); }
+  .panel { background: var(--asphalt); color: var(--line); position: relative; padding-bottom: 8px; min-height: 100%; }
+  .panel::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: repeating-linear-gradient(90deg, var(--brand) 0 48px, transparent 48px 84px); }
+  .pic img, .pic .ph { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  .pic .ph { background: var(--asphalt-2); display: grid; place-items: center; color: #8d9195; font-size: 0.95rem; }
+  .pbody { padding: 1.75rem 2rem 2rem; }
+  .pbody h3 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin-bottom: 0.6rem; }
+  .pbody p { margin: 0; color: #d3d3ce; font-size: 1.1rem; max-width: 56ch; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 1.25rem 0 0; }
+  .tags li { border: 1px solid rgba(63,190,240,0.7); padding: 0.2rem 0.8rem; font-size: 0.95rem; }
+  .objs-title { font-family: var(--head); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.9rem; color: var(--brand); margin: 1.75rem 0 0.5rem; }
+  .objs { list-style: none; margin: 0; padding: 0; }
+  .objs li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-top: 1px solid var(--asphalt-2); }
+  .objs span { color: #9a9ea3; font-size: 0.95rem; }
+  .swap .pic { animation: fade 0.45s ease both; }
+  .swap .pbody { animation: fade 0.45s 0.08s ease both; }
+
+  /* Почему мы */
+  #why { background: var(--asphalt); color: var(--line); }
+  #why .lead { color: #c9c9c4; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1px; background: var(--asphalt-2); border: 1px solid var(--asphalt-2); margin-bottom: 3.5rem; }
+  .stat { background: var(--asphalt); padding: 1.75rem 1.5rem; }
+  .stat .num { font-family: var(--head); font-weight: 700; font-size: clamp(2.8rem, 6vw, 4.2rem); line-height: 1; color: var(--brand); display: flex; align-items: baseline; gap: 0.1em; }
+  .stat .num small { font-size: 0.42em; font-weight: 600; color: var(--line); letter-spacing: 0.02em; }
+  .stat p { margin: 0.7rem 0 0; color: #c9c9c4; font-size: 1rem; line-height: 1.4; }
+  .why-grid { display: grid; gap: 2rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .why-item { border-top: 3px solid var(--brand); padding-top: 1rem; }
+  .why-item h3 { font-size: 1.7rem; margin-bottom: 0.6rem; }
+  .why-item p { margin: 0; color: #c9c9c4; }
+
+  /* Следите за объектами */
+  #follow { background: var(--concrete); padding: 3.25rem 0; }
+  #follow .wrap { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: center; justify-content: space-between; }
+  #follow h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin-bottom: 0.5rem; }
+  #follow p { margin: 0; max-width: 56ch; color: var(--muted); }
+  .soc-row { display: flex; gap: 0.9rem; }
+  .soc { width: 3.6rem; height: 3.6rem; display: grid; place-items: center; border: 2px solid var(--ink); color: var(--ink); transition: background 0.2s, border-color 0.2s; }
+  .soc:hover { background: var(--brand); border-color: var(--brand); }
+  .soc svg { width: 1.7rem; height: 1.7rem; }
+
+  /* Контакты */
+  #contacts { background: var(--asphalt); color: var(--line); }
+  #contacts .lead { color: #c9c9c4; }
+  .addr { margin-bottom: 1.5rem; }
+  .addr .kicker { font-family: var(--head); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.9rem; color: var(--brand); }
+  address { font-style: normal; font-size: 1.35rem; }
+  .contact-cols { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: stretch; }
+  #map iframe { max-width: 100%; display: block; }
+  .dg-widget-link { font-size: 0.9rem; }
+  .dg-widget-link a { color: #c9c9c4; }
+  .links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; grid-auto-rows: 1fr; height: 100%; }
+  .links li { display: flex; }
+  .links a { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem 1.25rem; border: 2px solid var(--asphalt-2); text-decoration: none; font-weight: 500; font-size: 1.15rem; transition: border-color 0.2s; }
+  .links a:hover { border-color: var(--brand); }
+  .links small { color: #9a9ea3; font-weight: 400; font-size: 0.95rem; }
+
+  footer { background: #1b1d1f; color: #9a9ea3; padding: 1.5rem 0; font-size: 0.9rem; }
+
+  /* Телефон: услуги становятся лентой вкладок над панелью */
+  @media (max-width: 820px) {
+    .svc-ui { grid-template-columns: 1fr; gap: 1.25rem; }
+    .tablist { flex-direction: row; overflow-x: auto; border-left: 0; border-bottom: 2px solid var(--concrete); scroll-snap-type: x proximity; scrollbar-width: thin; }
+    .tab { white-space: nowrap; font-size: 1.25rem; padding: 0.8rem 1rem; border-left: 0; border-bottom: 4px solid transparent; margin: 0 0 -2px; scroll-snap-align: start; }
+    .tab[aria-selected="true"] { border-bottom-color: var(--brand); }
+    .pbody { padding: 1.4rem 1.25rem 1.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><img class="logo-img" src="images/logo.png" alt="" onerror="this.remove()"><span class="logo-word">VOKKO</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow rise">Дорожно-строительное предприятие</p>
+      <h1 class="rise" style="--d:0.1s">Безопасная дорожная инфраструктура</h1>
+      <p class="sub rise" style="--d:0.35s">Работаем с 2011 года и выполняем полный цикл работ: производство, подготовка и монтаж. Разметка, знаки, светофоры, освещение.</p>
+      <div class="actions rise" style="--d:0.6s">
+        <a class="btn primary" href="#services">Наши работы</a>
+        <a class="btn ghost" href="#contacts">Связаться</a>
+      </div>
+    </div>
+    <div class="centerline" aria-hidden="true"></div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <h2 class="reveal">Наша работа</h2>
+      <p class="lead reveal" style="--d:0.1s">Мы улучшаем дорожную инфраструктуру: от уплотнения грунта до разметки, знаков, светофоров и освещения. Выберите направление, чтобы увидеть, как мы работаем.</p>
+      <div class="svc-ui reveal" style="--d:0.15s">
+        <div class="tablist" id="tablist" role="tablist" aria-label="Направления работ"></div>
+        <div class="panel" id="panel" role="tabpanel" tabindex="0"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <h2 class="reveal">Почему мы?</h2>
+      <p class="lead reveal" style="--d:0.1s">Дорожная инфраструктура — это комплекс инженерных решений, где важны точность и соблюдение норм. Мы работаем в отрасли с 2011 года и ведём объект от начала до конца.</p>
+      <div class="stats reveal" style="--d:0.15s">
+        <div class="stat"><div class="num"><span class="cnt" id="yrs" data-to="15">15</span><small id="yrsUnit">лет</small></div><p>в дорожной отрасли: работаем с 2011 года</p></div>
+        <div class="stat"><div class="num"><span class="cnt" data-to="300">300</span><span>+</span></div><p>установленных светофоров</p></div>
+        <div class="stat"><div class="num"><span class="cnt" data-to="5000">5 000</span><span>+</span></div><p>дорожных и туристических знаков</p></div>
+        <div class="stat"><div class="num"><span class="cnt" data-to="30000">30 000</span><span>+</span></div><p>км дорожной и парковочной разметки</p></div>
+      </div>
+      <div class="why-grid">
+        <div class="why-item reveal">
+          <h3>Полный цикл работ</h3>
+          <p>Производство, подготовка и монтаж. Всё в одних руках: не нужно искать и координировать несколько подрядчиков, а за итог отвечает одна команда.</p>
+        </div>
+        <div class="why-item reveal" style="--d:0.12s">
+          <h3>Точность и нормы</h3>
+          <p>В дорожной инфраструктуре важна каждая деталь: от размеров линий разметки до положения знаков и опор. Мы работаем в соответствии с нормами, потому что от этого зависит безопасность людей.</p>
+        </div>
+        <div class="why-item reveal" style="--d:0.24s">
+          <h3>Опыт, который виден</h3>
+          <p>За годы работы мы установили сотни светофоров и тысячи знаков, нанесли десятки тысяч километров разметки. А каждый новый объект показываем в соцсетях от первого дня до сдачи.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="follow">
+    <div class="wrap">
+      <div class="reveal">
+        <h2>Следите за объектами</h2>
+        <p>Каждый объект мы показываем от начала до конца: сегодня наносим разметку, завтра ставим светофоры. Подробные отчёты выходят в наших соцсетях.</p>
+      </div>
+      <div class="soc-row reveal" style="--d:0.1s">
+        <a class="soc" href="https://instagram.com/vokko_kg" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a class="soc" href="https://tiktok.com/@vokko_kg" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="wrap">
+      <h2 class="reveal">Контакты</h2>
+      <p class="lead reveal" style="--d:0.1s">Выберите, где вам удобнее написать, или приезжайте в офис.</p>
+      <div class="addr reveal">
+        <div class="kicker">Адрес</div>
+        <address>Бишкек, Кара-Дарьинская улица, 38</address>
+      </div>
+      <div class="contact-cols">
+        <div class="reveal" id="map">
+          <a class="dg-widget-link" href="http://2gis.kg/bishkek/firm/70000001019341310/center/74.62942957878114,42.848935131464046/zoom/16?utm_medium=widget-source&utm_campaign=firmsonmap&utm_source=bigMap">Посмотреть на карте Бишкека</a><div class="dg-widget-link"><a href="http://2gis.kg/bishkek/firm/70000001019341310/photos/70000001019341310/center/74.62942957878114,42.848935131464046/zoom/17?utm_medium=widget-source&utm_campaign=firmsonmap&utm_source=photos">Фотографии компании</a></div><div class="dg-widget-link"><a href="http://2gis.kg/bishkek/center/74.629435,42.848095/zoom/16/routeTab/rsType/bus/to/74.629435,42.848095╎Vokko, компания?utm_medium=widget-source&utm_campaign=firmsonmap&utm_source=route">Найти проезд до Vokko, компания</a></div><script charset="utf-8" src="https://widgets.2gis.com/js/DGWidgetLoader.js"></script><script charset="utf-8">
+            // ширина карты подстраивается под колонку, чтобы она не вылезала на телефоне
+            new DGWidgetLoader({"width":Math.max(260,Math.min(document.getElementById("map").clientWidth||560,640)),"height":420,"borderColor":"#33373b","pos":{"lat":42.848935131464046,"lon":74.62942957878114,"zoom":16},"opt":{"city":"bishkek"},"org":[{"id":"70000001019341310"}]});
+          </script><noscript>Карта использует JavaScript. Включите его в настройках браузера.</noscript>
+        </div>
+        <ul class="links reveal" style="--d:0.15s">
+          <li><a href="tel:+996555992049">Телефон <small>+996 555 992 049</small></a></li>
+          <li><a href="https://wa.me/996770807111" target="_blank" rel="noopener">WhatsApp <small>написать</small></a></li>
+          <li><a href="mailto:vokko@bk.ru">Email <small>написать</small></a></li>
+          <li><a href="https://instagram.com/vokko_kg/" target="_blank" rel="noopener">Instagram <small>подписаться</small></a></li>
+          <li><a href="https://tiktok.com/@vokko_kg" target="_blank" rel="noopener">TikTok <small>смотреть</small></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© <span id="year"></span> ОсОО ВОККО</div></footer>
+
+<script>
+  // Направления работ. Чтобы изменить или добавить, правь блоки { ... } ниже.
+  // img — фото в папке images (если файла нет, покажется серая заглушка).
+  // tags — необязательные теги. objs — примеры объектов (название и место/год).
+  const services = [
+    { title: "Дорожная разметка", img: "images/razmetka.jpg",
+      text: "Наносим дорожную и парковочную разметку любого назначения: чтобы движение было понятным и безопасным для водителей, пешеходов и велосипедистов.",
+      tags: ["Автомобильные дороги", "Велодорожки", "Парковки", "Другие территории"],
+      objs: [{ name: "Название объекта", place: "Место, год" }, { name: "Название объекта", place: "Место, год" }] },
+    { title: "Знаки и светофоры", img: "images/znaki-svetofory.jpg",
+      text: "Устанавливаем дорожные и туристические знаки, а также светофоры. Они организуют движение на участке и делают его безопаснее.",
+      objs: [{ name: "Название объекта", place: "Место, год" }, { name: "Название объекта", place: "Место, год" }] },
+    { title: "Наружное освещение", img: "images/osveshchenie.jpg",
+      text: "Монтируем наружные опоры и устанавливаем светильники, чтобы дорога, парковка и прилегающая территория были освещены в тёмное время суток.",
+      objs: [{ name: "Название объекта", place: "Место, год" }, { name: "Название объекта", place: "Место, год" }] },
+    { title: "Основание и грунт", img: "images/grunt.jpg",
+      text: "Уплотняем грунт: от качества основания зависит, как долго прослужат покрытие и конструкции.",
+      objs: [{ name: "Название объекта", place: "Место, год" }, { name: "Название объекта", place: "Место, год" }] },
+    { title: "Сети для камер", img: "images/kamery.jpg",
+      text: "Настраиваем сетевое оборудование MikroTik для камер видеонаблюдения, чтобы связь и передача видео работали стабильно.",
+      objs: [{ name: "Название объекта", place: "Место, год" }, { name: "Название объекта", place: "Место, год" }] }
+  ];
+
+  const tablist = document.getElementById("tablist");
+  const panel = document.getElementById("panel");
+  const PH = `onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'Здесь будет фото'}))"`;
+
+  tablist.innerHTML = services.map((s, i) =>
+    `<button class="tab" role="tab" id="tab-${i}" aria-controls="panel" aria-selected="false" tabindex="-1">${s.title}</button>`).join("");
+  const tabs = [...tablist.querySelectorAll(".tab")];
+
+  function select(i, focus, scroll) {
+    const s = services[i];
+    tabs.forEach((t, j) => { t.setAttribute("aria-selected", j === i); t.tabIndex = j === i ? 0 : -1; });
+    panel.setAttribute("aria-labelledby", "tab-" + i);
+    panel.innerHTML = `
+      <div class="pic"><img src="${s.img}" alt="${s.title}" ${PH}></div>
+      <div class="pbody">
+        <h3>${s.title}</h3>
+        <p>${s.text}</p>
+        ${s.tags ? `<ul class="tags">${s.tags.map(t => `<li>${t}</li>`).join("")}</ul>` : ""}
+        ${s.objs ? `<div class="objs-title">Примеры объектов</div>
+          <ul class="objs">${s.objs.map(o => `<li>${o.name}<span>${o.place}</span></li>`).join("")}</ul>` : ""}
+      </div>`;
+    panel.classList.remove("swap"); void panel.offsetWidth; panel.classList.add("swap");
+    if (focus) tabs[i].focus({ preventScroll: true });
+    // двигаем только ленту вкладок (на телефоне), саму страницу не трогаем
+    if (scroll) {
+      const t = tabs[i];
+      tablist.scrollTo({ left: t.offsetLeft - (tablist.clientWidth - t.offsetWidth) / 2, behavior: "smooth" });
+    }
+  }
+
+  tabs.forEach((t, i) => t.addEventListener("click", () => select(i, false, true)));
+  tablist.addEventListener("keydown", (e) => {
+    const cur = tabs.findIndex(t => t.getAttribute("aria-selected") === "true");
+    let n = null;
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") n = (cur + 1) % tabs.length;
+    if (e.key === "ArrowUp" || e.key === "ArrowLeft") n = (cur - 1 + tabs.length) % tabs.length;
+    if (n !== null) { e.preventDefault(); select(n, true, true); }
+  });
+  select(0);
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Цифры: стаж считается от 2011 года сам, остальные считаются при показе на экране
+  const fmt = (n) => n.toLocaleString("ru-RU");
+  const yrs = new Date().getFullYear() - 2011;
+  const yl = yrs % 100, yd = yrs % 10;
+  document.getElementById("yrs").dataset.to = yrs;
+  document.getElementById("yrs").textContent = yrs;
+  document.getElementById("yrsUnit").textContent = (yl >= 11 && yl <= 14) ? "лет" : yd === 1 ? "год" : (yd >= 2 && yd <= 4) ? "года" : "лет";
+
+  const counters = [...document.querySelectorAll(".cnt")];
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function countUp(c) {
+    const to = +c.dataset.to, t0 = performance.now(), D = 1400;
+    (function step(t) {
+      const p = Math.min((t - t0) / D, 1);
+      c.textContent = fmt(Math.round(to * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  const statsBox = document.querySelector(".stats");
+  if ("IntersectionObserver" in window && !calm) {
+    counters.forEach(c => c.textContent = "0");
+    const io2 = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) { counters.forEach(countUp); io2.disconnect(); }
+    }, { threshold: 0.4 });
+    io2.observe(statsBox);
+  } else {
+    counters.forEach(c => c.textContent = fmt(+c.dataset.to));
+  }
+
+  // Появление блоков при прокрутке
+  const items = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    items.forEach(el => io.observe(el));
+  } else {
+    items.forEach(el => el.classList.add("in"));
+  }
+</script>
+</body>
+</html>
