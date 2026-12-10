@@ -8,13 +8,13 @@
 <meta name="description" content="ВОККО — дорожно-строительное предприятие, работает с 2011 года: дорожная разметка, знаки и светофоры, наружное освещение, уплотнение грунта, сети для камер.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0c0e10;--panel:#15191c;--edge:#252b30;--brand:#3fbef0;--brand2:#7fd3f5;--amber:#ffb020;--red:#ff4d4d;--green:#4be08a;--paper:#f1f0ea;--mute:#98a0a7;--head:"IBM Plex Sans Condensed","Arial Narrow",sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#0c0e10;--panel:#15191c;--edge:#252b30;--brand:#3fbef0;--brand2:#7fd3f5;--amber:#ffb020;--red:#ff4d4d;--green:#4be08a;--paper:#f1f0ea;--mute:#98a0a7;--head:"Manrope",system-ui,sans-serif;--body:"Manrope",system-ui,sans-serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:4.5rem;background:var(--bg)}
 body{margin:0;font:400 1.0625rem/1.6 var(--body);color:var(--paper);background:var(--bg);overflow-x:hidden}
-h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1;margin:0}
+h1,h2,h3{font-family:var(--head);font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--brand);outline-offset:3px}
 .wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
@@ -23,7 +23,7 @@ header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20
 header.s{background:rgba(12,14,16,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--edge)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:4rem;gap:1rem}
 .logo{font:700 1.7rem var(--head);letter-spacing:.14em;text-decoration:none;display:flex;align-items:center;gap:.55rem}
-.logo-img{height:2.2rem;width:auto;display:block}.logo-img+i{display:none}
+.logo-img{height:2.2rem;width:auto;display:block;filter:drop-shadow(0 0 6px rgba(63,190,240,.85)) drop-shadow(0 0 18px rgba(63,190,240,.5));animation:lg 3.5s ease-in-out infinite alternate}@keyframes lg{to{filter:drop-shadow(0 0 3px rgba(63,190,240,.6)) drop-shadow(0 0 10px rgba(63,190,240,.3))}}.logo-img+i{display:none}
 .logo i{width:.8rem;height:.8rem;border-radius:50%;background:var(--brand);box-shadow:0 0 14px var(--brand),0 0 36px var(--brand);animation:pulse 2.4s infinite}
 nav{display:flex;gap:1.6rem;align-items:center}
 nav a{text-decoration:none;font-weight:500;color:#cfd3d6;transition:color .2s}
@@ -33,22 +33,28 @@ nav .call:hover{background:var(--brand);color:var(--bg)}
 @keyframes pulse{50%{opacity:.45}}
 
 /* Hero */
-.hero{--hz:34svh;position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:radial-gradient(ellipse 80% 30% at 50% var(--hz),rgba(63,190,240,.4),transparent 70%),linear-gradient(#05070a 0%,#0b1218 calc(var(--hz) - 1svh),#0c0e10 var(--hz))}
+.hero{--hh:clamp(110px,18.4vw,40svh);--hz:max(34svh,calc(var(--hh) + 24px));position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:radial-gradient(ellipse 80% 30% at 50% var(--hz),rgba(63,190,240,.4),transparent 70%),linear-gradient(#05070a 0%,#0b1218 calc(var(--hz) - 1svh),#0c0e10 var(--hz))}
 .stars{position:absolute;inset:0 0 calc(100% - var(--hz)) 0;background:radial-gradient(1.5px 1.5px at 12% 20%,#fff,transparent),radial-gradient(1px 1px at 28% 60%,#fff,transparent),radial-gradient(1.5px 1.5px at 47% 15%,#fff,transparent),radial-gradient(1px 1px at 63% 48%,#fff,transparent),radial-gradient(1.5px 1.5px at 78% 22%,#fff,transparent),radial-gradient(1px 1px at 90% 55%,#fff,transparent),radial-gradient(1px 1px at 38% 35%,#fff,transparent);opacity:.7;animation:tw 5s infinite alternate}
 @keyframes tw{to{opacity:.35}}
-.hz{position:absolute;left:0;width:100%;display:block;top:calc(var(--hz) - clamp(110px,20vw,280px));height:clamp(110px,20vw,280px)}.blink{animation:pulse 1.6s infinite}
+.hz{position:absolute;left:0;width:100%;display:block;top:calc(var(--hz) - var(--hh));height:var(--hh)}.blink{animation:pulse 1.6s infinite}
 .scene{position:absolute;inset:var(--hz) 0 0 0;perspective:520px;perspective-origin:50% 0;overflow:hidden}
-.road{position:absolute;left:50%;top:0;width:150vw;height:200%;transform:translateX(-50%) rotateX(68deg);transform-origin:50% 0;background:linear-gradient(90deg,#0c0f12,#1b2024 20%,#1b2024 80%,#0c0f12);-webkit-mask:linear-gradient(#0000,#000 12%);mask:linear-gradient(#0000,#000 12%)}
-.road::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#0000 0 80px,var(--brand) 80px 190px) 50% 0/16px 270px repeat-y;animation:go 1.1s linear infinite;filter:drop-shadow(0 0 8px var(--brand))}
+.road{position:absolute;left:50%;top:0;width:150vw;height:200%;transform:translateX(-50%) rotateX(68deg);transform-origin:50% 0;background:linear-gradient(90deg,#0c0f12,#1b2024 20%,#1b2024 80%,#0c0f12);overflow:hidden;-webkit-mask:linear-gradient(#0000 0,#0000 7%,#000 28%);mask:linear-gradient(#0000 0,#0000 7%,#000 28%)}
+.road::before{content:"";position:absolute;inset:-270px 0 0 0;background:repeating-linear-gradient(#0000 0 80px,var(--brand) 80px 190px) 50% 0/10px 270px repeat-y;animation:go 1.1s linear infinite}
 .road::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(50% - 40vw - 5px),#e9e8e0 calc(50% - 40vw - 5px) calc(50% - 40vw),transparent calc(50% - 40vw),transparent calc(50% + 40vw),#e9e8e0 calc(50% + 40vw) calc(50% + 40vw + 5px),transparent calc(50% + 40vw + 5px))}
-@keyframes go{to{background-position:50% 270px}}
+@keyframes go{to{transform:translateY(270px)}}
 .fog{position:absolute;left:0;right:0;top:calc(var(--hz) - 10px);height:90px;background:linear-gradient(transparent,rgba(63,190,240,.2),transparent);filter:blur(10px)}
 .hero .wrap{position:relative;padding:8rem 0 4rem;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:end}
-.hero h1{font-size:clamp(3rem,9vw,7rem);letter-spacing:-.015em;max-width:11ch;text-shadow:0 4px 40px rgba(0,0,0,.6)}
+.hero h1{font-size:clamp(2.2rem,6.4vw,5.2rem);letter-spacing:-.03em;max-width:13ch}
 .hero h1 span{display:inline-block;opacity:0;transform:translateY(40px) rotateX(40deg);animation:in .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.12s*var(--i))}
 @keyframes in{to{opacity:1;transform:none}}
 .sub{max-width:46ch;margin:1.4rem 0 2rem;color:#c3c9ce;font-size:1.2rem}
 .btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.hero .wrap>div:first-child{justify-self:start;max-width:100%;padding:2rem 2.4rem 2.2rem;background:linear-gradient(100deg,rgba(7,10,13,.84),rgba(7,10,13,.58));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.08);border-left:4px solid var(--brand);border-radius:6px 24px 24px 6px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+header{animation:dn .8s .2s both}@keyframes dn{from{opacity:0;transform:translateY(-16px)}}
+.sub,.btns{animation:up2 .9s cubic-bezier(.2,.8,.2,1) both}.sub{animation-delay:.6s}.btns{animation-delay:.8s}@keyframes up2{from{opacity:0;transform:translateY(24px)}}
+.btn.p{position:relative;overflow:hidden}.btn.p::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:sh 4.5s 2s infinite}@keyframes sh{40%,100%{transform:translateX(120%)}}
+.star{position:absolute;top:10%;left:72%;width:110px;height:2px;background:linear-gradient(90deg,#fff,transparent);opacity:0;animation:shoot 9s 3s infinite}@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(-30deg)}2%{opacity:1}8%,100%{opacity:0;transform:translate(-320px,185px) rotate(-30deg)}}
+.off,.off *,.off *::before,.off *::after{animation-play-state:paused!important}
 .btn{display:inline-block;padding:.9rem 1.7rem;font-weight:600;text-decoration:none;border-radius:99px;border:2px solid var(--brand);transition:transform .2s,box-shadow .2s,background .2s}
 .btn.p{background:var(--brand);color:var(--bg);box-shadow:0 0 0 0 rgba(63,190,240,.5)}
 .btn.p:hover{box-shadow:0 0 34px rgba(63,190,240,.65);transform:translateY(-2px)}
@@ -59,7 +65,7 @@ nav .call:hover{background:var(--brand);color:var(--bg)}
 @keyframes r{0%,44%{background:var(--red);box-shadow:0 0 30px var(--red)}45%,100%{background:#1a1f23;box-shadow:none}}
 @keyframes y{0%,40%{background:#1a1f23;box-shadow:none}45%,55%{background:var(--amber);box-shadow:0 0 30px var(--amber)}56%,100%{background:#1a1f23;box-shadow:none}}
 @keyframes gr{0%,55%{background:#1a1f23;box-shadow:none}56%,95%{background:var(--green);box-shadow:0 0 30px var(--green)}96%,100%{background:#1a1f23;box-shadow:none}}
-.scroll{position:absolute;left:50%;bottom:1rem;width:2px;height:40px;background:linear-gradient(var(--brand),transparent);transform:translateX(-50%);animation:pulse 2s infinite}
+
 
 /* Marquee */
 .mq{overflow:hidden;border-block:1px solid var(--edge);background:#0f1316;padding:1.1rem 0}
@@ -69,7 +75,7 @@ nav .call:hover{background:var(--brand);color:var(--bg)}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 section{padding:6rem 0;position:relative}
-h2{font-size:clamp(2.4rem,6vw,4.4rem);margin-bottom:1rem;max-width:16ch}
+h2{font-size:clamp(2rem,5.2vw,3.9rem);margin-bottom:1rem;max-width:18ch}
 .lead{max-width:56ch;color:var(--mute);font-size:1.15rem;margin:0 0 3rem}
 
 /* Services */
@@ -83,7 +89,7 @@ h2{font-size:clamp(2.4rem,6vw,4.4rem);margin-bottom:1rem;max-width:16ch}
 .pn{background:var(--panel);border:1px solid var(--edge);border-radius:22px;overflow:hidden;position:relative}
 .pn::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(500px circle at var(--mx,70%) var(--my,0%),rgba(63,190,240,.14),transparent 45%)}
 .art{background:radial-gradient(ellipse at 50% 100%,rgba(63,190,240,.22),transparent 70%),#0e1215;border-bottom:1px solid var(--edge)}
-.art svg{display:block;width:100%;height:auto;max-height:300px}
+.art svg{display:block;width:100%;height:auto}
 .pb{padding:1.8rem 2rem 2.2rem}
 .pb h3{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:.7rem}
 .pb p{margin:0;color:#c3c9ce;max-width:54ch}
@@ -100,7 +106,7 @@ h2{font-size:clamp(2.4rem,6vw,4.4rem);margin-bottom:1rem;max-width:16ch}
 .fc{transform-box:fill-box;transform-origin:50% 100%;animation:fc 8s ease-in-out infinite}@keyframes fc{0%,15%{transform:scaleY(0);opacity:1}42%,88%{transform:scaleY(1);opacity:1}96%,100%{transform:scaleY(1);opacity:0}}
 .up{animation:up 8s ease-out infinite}@keyframes up{0%,40%{opacity:0;transform:translateY(24px)}55%,88%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
 .bar{transform-box:fill-box;transform-origin:50% 100%;animation:bar 1.1s ease-in-out infinite alternate}@keyframes bar{from{transform:scaleY(.45)}to{transform:scaleY(1)}}
-.ls{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.7rem}.ls li{position:relative;padding-left:1.6rem;color:#c3c9ce;max-width:54ch}.ls li::before{content:"";position:absolute;left:0;top:.55em;width:.7rem;height:.7rem;border-radius:2px;background:var(--brand);box-shadow:0 0 10px var(--brand)}
+.ls{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.7rem}.g2{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.6rem 1.5rem}.ls li{position:relative;padding-left:1.6rem;color:#c3c9ce;max-width:54ch}.ls li::before{content:"";position:absolute;left:0;top:.55em;width:.7rem;height:.7rem;border-radius:2px;background:var(--brand);box-shadow:0 0 10px var(--brand)}
 @keyframes dash{to{stroke-dashoffset:-32}}
 
 
@@ -144,7 +150,7 @@ footer{border-top:1px solid var(--edge);padding:1.6rem 0;color:var(--mute);font-
 
 @media(max-width:820px){
  nav a:not(.call){display:none}
- .hero{align-items:flex-start}.hero .wrap{grid-template-columns:1fr;padding:calc(var(--hz) + 1.5rem) 0 3rem}.tl{display:none}
+ .hero{align-items:flex-start}.hero .wrap{grid-template-columns:1fr;padding:calc(var(--hz) + 1.5rem) 0 3rem}.tl{display:none}.hero .wrap>div:first-child{padding:1.3rem 1.2rem 1.5rem}
  .svc{grid-template-columns:1fr}.tabs{flex-direction:row;flex-wrap:wrap;gap:.5rem}.tab{font-size:1.05rem;padding:.55rem .95rem;border-color:var(--edge);border-radius:99px}.tab::before{display:none}.tab[aria-selected=true]{border-color:var(--brand)}
  .pb{padding:1.4rem 1.3rem 1.7rem}.fl{padding:2rem 1.5rem}section{padding:4.5rem 0}
 }
@@ -160,24 +166,24 @@ footer{border-top:1px solid var(--edge);padding:1.6rem 0;color:var(--mute);font-
 
 <main id="top">
 <div class="hero">
-  <div class="stars"></div><svg class="hz" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a5d78"/><stop offset="1" stop-color="#0e1a25"/></linearGradient><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fbef0" stop-opacity="0"/><stop offset="1" stop-color="#3fbef0" stop-opacity=".35"/></linearGradient><pattern id="wn" width="9" height="8" patternUnits="userSpaceOnUse"><rect width="9" height="8" fill="#070b0f"/><rect x="2" y="2" width="3" height="3" fill="#ffd36b" opacity=".85"/></pattern></defs><path d="M0 220V120L90 70L150 100L260 20L340 85L420 55L520 110L640 30L720 90L820 45L930 105L1040 60L1130 95L1200 70V220Z" fill="url(#mt)"/><g fill="#dbe9f3" opacity=".6"><path d="M260 20L238 48L252 44L262 58L276 42L290 50Z"/><path d="M640 30L616 60L632 54L644 70L658 52L672 62Z"/><path d="M820 45L800 68L812 64L822 76L834 62L846 70Z"/><path d="M420 55L404 76L414 72L422 82L432 70L440 76Z"/><path d="M1040 60L1022 80L1032 76L1040 86L1052 74L1062 80Z"/></g><path d="M0 220V150Q200 120 400 150T800 145T1200 140V220Z" fill="#0a1118"/><g fill="url(#wn)"><rect x="30" y="175" width="50" height="45"/><rect x="90" y="150" width="36" height="70"/><rect x="135" y="170" width="60" height="50"/><rect x="210" y="135" width="44" height="85"/><rect x="262" y="180" width="70" height="40"/><rect x="345" y="155" width="40" height="65"/><rect x="395" y="125" width="55" height="95"/><rect x="458" y="170" width="48" height="50"/><rect x="520" y="182" width="70" height="38"/><rect x="600" y="145" width="38" height="75"/><rect x="645" y="165" width="64" height="55"/><rect x="720" y="120" width="46" height="100"/><rect x="775" y="175" width="60" height="45"/><rect x="845" y="152" width="40" height="68"/><rect x="890" y="178" width="70" height="42"/><rect x="970" y="132" width="44" height="88"/><rect x="1022" y="170" width="60" height="50"/><rect x="1090" y="148" width="40" height="72"/><rect x="1138" y="176" width="62" height="44"/></g><g fill="#ff4d4d"><circle class="blink" cx="422" cy="121" r="2.5"/><circle class="blink" cx="743" cy="116" r="2.5"/><circle class="blink" cx="992" cy="128" r="2.5"/></g><rect y="150" width="1200" height="70" fill="url(#hg)"/></svg><div class="fog"></div>
+  <div class="stars"></div><i class="star"></i><svg class="hz" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a5d78"/><stop offset="1" stop-color="#0e1a25"/></linearGradient><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fbef0" stop-opacity="0"/><stop offset="1" stop-color="#3fbef0" stop-opacity=".35"/></linearGradient><pattern id="wn" width="9" height="8" patternUnits="userSpaceOnUse"><rect width="9" height="8" fill="#070b0f"/><rect x="2" y="2" width="3" height="3" fill="#ffd36b" opacity=".85"/></pattern></defs><path d="M0 220V120L90 70L150 100L260 20L340 85L420 55L520 110L640 30L720 90L820 45L930 105L1040 60L1130 95L1200 70V220Z" fill="url(#mt)"/><g fill="#e4eff7" opacity=".82"><path d="M260 20L227 44L240 41L247 52L257 43L266 55L275 42L284 39.5Z"/><path d="M640 30L604 54L618 50L626 63L637 52L647 66L656 51L664 48Z"/><path d="M820 45L790 58.5L802 56L808 66L818 57L826 69L838 58L853 63Z"/><path d="M420 55L396 64L405 63L411 72L419 64L427 75L436 66L450 71.5Z"/><path d="M1040 60L1007 73.5L1018 72L1024 82L1034 73L1042 85L1052 72L1067 70.5Z"/><path d="M90 70L63 85L74 83L80 91L89 83L96 93L102 82L108 79Z"/></g><path d="M0 220V150Q200 120 400 150T800 145T1200 140V220Z" fill="#0a1118"/><g fill="url(#wn)"><rect x="30" y="175" width="50" height="45"/><rect x="90" y="150" width="36" height="70"/><rect x="135" y="170" width="60" height="50"/><rect x="210" y="135" width="44" height="85"/><rect x="262" y="180" width="70" height="40"/><rect x="345" y="155" width="40" height="65"/><rect x="395" y="125" width="55" height="95"/><rect x="458" y="170" width="48" height="50"/><rect x="520" y="182" width="70" height="38"/><rect x="600" y="145" width="38" height="75"/><rect x="645" y="165" width="64" height="55"/><rect x="720" y="120" width="46" height="100"/><rect x="775" y="175" width="60" height="45"/><rect x="845" y="152" width="40" height="68"/><rect x="890" y="178" width="70" height="42"/><rect x="970" y="132" width="44" height="88"/><rect x="1022" y="170" width="60" height="50"/><rect x="1090" y="148" width="40" height="72"/><rect x="1138" y="176" width="62" height="44"/></g><g fill="#ff4d4d"><circle class="blink" cx="422" cy="121" r="2.5"/><circle class="blink" cx="743" cy="116" r="2.5"/><circle class="blink" cx="992" cy="128" r="2.5"/></g><rect y="150" width="1200" height="70" fill="url(#hg)"/></svg><div class="fog"></div>
   <div class="scene"><div class="road"></div></div>
   <div class="wrap">
     <div>
       <h1 id="h1" aria-label="Безопасная дорожная инфраструктура">Безопасная дорожная инфраструктура</h1>
-      <p class="sub">Работаем с 2011 года и ведём объект весь путь: производство, подготовка, монтаж. Разметка, знаки, светофоры, освещение.</p>
+      <p class="sub">Работаем с 2011 года и выполняем полный цикл работ: производство, подготовка и монтаж. Разметка, знаки, светофоры, освещение.</p>
       <div class="btns"><a class="btn p" href="#services">Смотреть работы</a><a class="btn g" href="#contacts">Связаться</a></div>
     </div>
     <div class="tl" aria-hidden="true"><b></b><b></b><b></b></div>
   </div>
-  <div class="scroll"></div>
+  
 </div>
 
 <div class="mq" aria-hidden="true"><div id="mq"></div></div>
 
 <section id="services"><div class="wrap">
   <h2 class="rv">Что мы делаем</h2>
-  <p class="lead rv">От грунта под колёсами до света над дорогой. Выберите направление.</p>
+  <p class="lead rv">Мы улучшаем дорожную инфраструктуру: от подготовки основания до разметки, знаков, светофоров и освещения. Выберите направление, чтобы увидеть, как мы работаем.</p>
   <div class="svc rv">
     <div class="tabs" id="tabs" role="tablist" aria-label="Направления работ"></div>
     <div class="pn" id="pn" role="tabpanel" tabindex="0"></div>
@@ -185,23 +191,23 @@ footer{border-top:1px solid var(--edge);padding:1.6rem 0;color:var(--mute);font-
 </div></section>
 
 <section id="why"><div class="wrap">
-  <h2 class="rv">Почему нам доверяют дороги</h2>
-  <p class="lead rv">Дорожная инфраструктура — это точность и соблюдение норм. Мы в отрасли с 2011 года и отвечаем за результат от начала до конца.</p>
+  <h2 class="rv">Почему мы?</h2>
+  <p class="lead rv">Дорожная инфраструктура — это комплекс инженерных решений, где важны точность и соблюдение норм. Мы работаем в отрасли с 2011 года и ведём объект от начала до конца.</p>
   <div class="stats rv">
-    <div class="card"><div class="num"><span class="cnt" id="yrs" data-to="15">15</span><small id="yu">лет</small></div><p>в дорожной отрасли</p></div>
+    <div class="card"><div class="num"><span class="cnt" id="yrs" data-to="15">15</span><small id="yu">лет</small></div><p>в дорожной отрасли: работаем с 2011 года</p></div>
     <div class="card"><div class="num"><span class="cnt" data-to="300">300</span><span>+</span></div><p>установленных светофоров</p></div>
     <div class="card"><div class="num"><span class="cnt" data-to="5000">5 000</span><span>+</span></div><p>дорожных и туристических знаков</p></div>
     <div class="card"><div class="num"><span class="cnt" data-to="30000">30 000</span><span>+</span><small>км</small></div><p>дорожной и парковочной разметки</p></div>
   </div>
   <div class="why rv">
-    <div class="card"><h3>Полный цикл</h3><p>Производство, подготовка и монтаж в одних руках. Не нужно искать и координировать несколько подрядчиков: за итог отвечает одна команда.</p></div>
-    <div class="card"><h3>Точность и нормы</h3><p>От ширины линий разметки до положения опор и знаков. Мы работаем строго по нормам, потому что от этого зависит безопасность людей.</p></div>
-    <div class="card"><h3>Опыт на виду</h3><p>Сотни светофоров, тысячи знаков, десятки тысяч километров разметки. Каждый новый объект мы показываем в соцсетях от первого дня до сдачи.</p></div>
+    <div class="card"><h3>Полный цикл работ</h3><p>Производство, подготовка и монтаж. Всё в одних руках: не нужно искать и координировать несколько подрядчиков, а за итог отвечает одна команда.</p></div>
+    <div class="card"><h3>Точность и нормы</h3><p>В дорожной инфраструктуре важна каждая деталь: от размеров линий разметки до положения знаков и опор. Мы работаем в соответствии с нормами, потому что от этого зависит безопасность людей.</p></div>
+    <div class="card"><h3>Опыт, который виден</h3><p>За годы работы мы установили сотни светофоров и тысячи знаков, нанесли десятки тысяч километров разметки. А каждый новый объект показываем в соцсетях от первого дня до сдачи.</p></div>
   </div>
 </div></section>
 
 <section id="follow"><div class="wrap"><div class="fl rv">
-  <div><h2>Следите за объектами</h2><p>Сегодня наносим разметку, завтра ставим светофоры. Подробные отчёты выходят в наших соцсетях.</p></div>
+  <div><h2>Следите за объектами</h2><p>Каждый объект мы показываем от начала до конца: сегодня наносим разметку, завтра ставим светофоры. Подробные отчёты выходят в наших соцсетях.</p></div>
   <div class="soc">
     <a href="https://instagram.com/vokko_kg" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
     <a href="https://tiktok.com/@vokko_kg" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
@@ -211,7 +217,7 @@ footer{border-top:1px solid var(--edge);padding:1.6rem 0;color:var(--mute);font-
 <section id="contacts"><div class="wrap">
   <h2 class="rv">Контакты</h2>
   <p class="addr rv">Бишкек, Кара-Дарьинская улица, 38</p>
-  <p class="lead rv" style="margin:0">Напишите, позвоните или приезжайте в офис.</p>
+  <p class="lead rv" style="margin:0">Выберите, где вам удобнее написать, или приезжайте в офис.</p>
   <div class="cg rv">
     <a href="tel:+996555992049"><b>Телефон</b><small>+996 555 992 049</small></a>
     <a href="https://wa.me/996770807111" target="_blank" rel="noopener"><b>WhatsApp</b><small>написать</small></a>
@@ -229,25 +235,25 @@ const S=(c)=>`<svg viewBox="0 0 600 300" aria-hidden="true">${c}</svg>`;
 const DX=[40,150,260,370,480];
 document.head.insertAdjacentHTML("beforeend",`<style>${DX.map((x,i)=>{const p=(x+90)/7.2;return `@keyframes p${i}{0%,${(p-.1).toFixed(1)}%{opacity:0}${p.toFixed(1)}%,95%{opacity:1}98%,100%{opacity:0}}`}).join("")}</style>`);
 const sv=[
-{t:"Дорожная разметка",x:"Наносим дорожную и парковочную разметку любого назначения: движение становится понятным и безопасным для водителей, пешеходов и велосипедистов.",g:["Автомобильные дороги","Велодорожки","Парковки","Другие территории"],
+{t:"Дорожная разметка",x:"Наносим дорожную и парковочную разметку любого назначения: чтобы движение было понятным и безопасным для водителей, пешеходов и велосипедистов.",g:["Автомобильные дороги","Велодорожки","Парковки","Другие территории"],
  a:S(`<rect y="50" width="600" height="200" fill="#1d2328"/><g stroke="#e9e8e0" stroke-width="6"><line class="ed" x1="10" y1="64" x2="600" y2="64"/><line class="ed" x1="10" y1="236" x2="600" y2="236"/></g><g fill="#3fbef0">${DX.map((x,i)=>`<rect class="pt" style="animation-name:p${i}" x="${x}" y="146" width="60" height="8" rx="2"/>`).join("")}</g><g class="tk"><path d="M12 132V66M12 168V234" stroke="#7a848c" stroke-width="4"/><circle cx="12" cy="64" r="6" fill="#fff" class="beam"/><circle cx="12" cy="236" r="6" fill="#fff" class="beam"/><circle cx="10" cy="150" r="9" fill="#3fbef0" class="beam"/><rect x="12" y="130" width="86" height="40" rx="6" fill="#ffb020"/><rect x="22" y="137" width="44" height="26" rx="4" fill="#3fbef0"/><rect x="72" y="134" width="26" height="32" rx="5" fill="#d98e00"/><rect x="88" y="138" width="8" height="24" rx="2" fill="#0e1215"/><circle cx="78" cy="150" r="4" fill="#ff4d4d" class="beam"/></g>`)},
-{t:"Знаки и светофоры",x:"Устанавливаем дорожные и туристические знаки, а также светофоры: они организуют движение на участке и делают его безопаснее.",
+{t:"Знаки и светофоры",x:"Устанавливаем дорожные и туристические знаки, а также светофоры. Они организуют движение на участке и делают его безопаснее.",
  a:S(`<rect x="150" y="60" width="8" height="240" fill="#39424a"/><g transform="translate(154 100) rotate(45)"><rect x="-44" y="-44" width="88" height="88" rx="10" fill="#ffb020" stroke="#0c0e10" stroke-width="5"/></g><text x="154" y="116" font-size="44" font-weight="700" text-anchor="middle" fill="#0c0e10" font-family="sans-serif">!</text><rect x="400" y="60" width="8" height="240" fill="#39424a"/><rect x="368" y="40" width="72" height="180" rx="16" fill="#0a0c0e" stroke="#39424a" stroke-width="3"/><circle cx="404" cy="80" r="21" fill="#ff4d4d" class="beam"/><circle cx="404" cy="130" r="21" fill="#ffb020" opacity=".25"/><circle cx="404" cy="180" r="21" fill="#4be08a" opacity=".25"/>`)},
-{t:"Наружное освещение",x:"Монтируем опоры и устанавливаем светильники. Хорошее освещение — это видимый на переходе пешеход, безопасный въезд на парковку и спокойная дорога в тёмное время суток.",
- a:S(`<defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".6"/><stop offset="1" stop-color="#ffe9a8" stop-opacity=".05"/></linearGradient></defs><rect width="600" height="300" fill="#10161b"/><rect y="232" width="600" height="68" fill="#1d2328"/><rect y="232" width="600" height="3" fill="#2f373e"/><g fill="#e9e8e0">${[0,1,2,3,4,5].map(i=>`<rect x="${205+i*16}" y="246" width="9" height="44"/>`).join("")}</g><circle cx="245" cy="198" r="7" fill="#ffcf9a"/><rect x="239" y="206" width="12" height="24" rx="4" fill="#3fbef0"/><path d="M242 230L240 250M248 230L251 250" stroke="#3fbef0" stroke-width="4"/><rect x="400" y="220" width="110" height="26" rx="8" fill="#c43b3b"/><path d="M418 220L432 202H482L496 220Z" fill="#a02f2f"/><circle cx="428" cy="248" r="9" fill="#0a0c0e"/><circle cx="482" cy="248" r="9" fill="#0a0c0e"/><rect class="dk" width="600" height="300" fill="#04060a"/>${[110,300,490].map(x=>`<rect x="${x-3}" y="72" width="6" height="162" fill="#39424a"/><path d="M${x} 76Q${x} 56 ${x+24} 58" stroke="#39424a" stroke-width="5" fill="none"/><rect x="${x+22}" y="56" width="30" height="8" rx="4" fill="#59636b"/><g class="lt"><polygon points="${x+28},64 ${x+46},64 ${x+142},234 ${x-68},234" fill="url(#lg)"/><ellipse cx="${x+37}" cy="262" rx="100" ry="20" fill="#ffe9a8" opacity=".16"/><circle cx="${x+37}" cy="67" r="9" fill="#fff2c4" opacity=".85"/></g>`).join("")}<text class="t1" x="20" y="34" fill="#98a0a7" font-size="18" font-family="sans-serif">Без освещения пешехода не видно</text><text class="t2" x="20" y="34" fill="#7fd3f5" font-size="18" font-family="sans-serif">С освещением виден и пешеход, и дорога</text>`)},
+{t:"Наружное освещение",x:"Монтируем наружные опоры и устанавливаем светильники, чтобы дорога, парковка и прилегающая территория были освещены в тёмное время суток. Хорошее освещение делает пешехода заметным на переходе, а проезд и въезд на парковку безопаснее.",
+ a:S(`<defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".6"/><stop offset="1" stop-color="#ffe9a8" stop-opacity=".05"/></linearGradient></defs><rect width="600" height="300" fill="#10161b"/><rect y="226" width="600" height="8" fill="#2a3138"/><rect y="234" width="600" height="66" fill="#1d2328"/><g fill="#e9e8e0">${[240,252,264,276,288].map(y=>`<rect x="190" y="${y}" width="110" height="6"/>`).join("")}</g>${[110,300,490].map(x=>`<rect x="${x-3}" y="72" width="6" height="156" fill="#39424a"/><path d="M${x} 76Q${x} 56 ${x+24} 58" stroke="#39424a" stroke-width="5" fill="none"/><rect x="${x+22}" y="56" width="30" height="8" rx="4" fill="#59636b"/>`).join("")}<circle cx="245" cy="194" r="7" fill="#ffcf9a"/><rect x="239" y="202" width="12" height="24" rx="4" fill="#3fbef0"/><path d="M242 226L240 238M248 226L251 238" stroke="#3fbef0" stroke-width="4"/><rect x="380" y="250" width="110" height="26" rx="8" fill="#c43b3b"/><path d="M398 250L412 232H462L476 250Z" fill="#a02f2f"/><circle cx="408" cy="278" r="9" fill="#0a0c0e"/><circle cx="462" cy="278" r="9" fill="#0a0c0e"/><rect class="dk" width="600" height="300" fill="#04060a"/>${[110,300,490].map(x=>`<g class="lt"><polygon points="${x+28},64 ${x+46},64 ${x+142},234 ${x-68},234" fill="url(#lg)"/><ellipse cx="${x+37}" cy="262" rx="100" ry="20" fill="#ffe9a8" opacity=".16"/><circle cx="${x+37}" cy="67" r="9" fill="#fff2c4" opacity=".85"/></g>`).join("")}<text class="t1" x="20" y="34" fill="#98a0a7" font-size="18" font-family="sans-serif">Без освещения пешехода не видно</text><text class="t2" x="20" y="34" fill="#7fd3f5" font-size="18" font-family="sans-serif">С освещением виден и пешеход, и дорога</text>`)},
 
 {t:"Сети для камер",x:"Настраиваем сетевое оборудование MikroTik для камер видеонаблюдения, чтобы связь и передача видео работали стабильно.",
  a:S(`<g stroke="#3fbef0" stroke-width="2" opacity=".6"><line x1="300" y1="150" x2="120" y2="70"/><line x1="300" y1="150" x2="480" y2="70"/><line x1="300" y1="150" x2="120" y2="240"/><line x1="300" y1="150" x2="480" y2="240"/></g><rect x="250" y="125" width="100" height="50" rx="10" fill="#15191c" stroke="#3fbef0" stroke-width="3"/><g fill="#4be08a"><circle cx="275" cy="150" r="5" class="node"/><circle cx="300" cy="150" r="5" class="node"/><circle cx="325" cy="150" r="5" class="node"/></g><g fill="#0a0c0e" stroke="#7fd3f5" stroke-width="3"><rect x="95" y="50" width="50" height="34" rx="8"/><rect x="455" y="50" width="50" height="34" rx="8"/><rect x="95" y="224" width="50" height="34" rx="8"/><rect x="455" y="224" width="50" height="34" rx="8"/></g><g fill="#3fbef0"><circle cx="120" cy="67" r="8" class="node"/><circle cx="480" cy="67" r="8" class="node"/><circle cx="120" cy="241" r="8" class="node"/><circle cx="480" cy="241" r="8" class="node"/></g>`)},
-{t:"Комплексные задачи",x:"Задачи бывают разной сложности, и мы подходим к каждой тщательно: сначала формируем надёжное основание, потом строим на нём всё остальное. Однажды, например, мы установили трансформаторную подстанцию (ТП).",
- l:["Надёжное основание: разработка траншей, заливка бетона и уплотнение грунта, например под светофоры","Установка и настройка умных LED-дисплеев с инфографикой","Индивидуальное строительство: от эскиза до полностью работающего проекта"],
- c:"Есть вопрос или нестандартная задача? Обращайтесь к нам.",
+{t:"Комплексные задачи",x:"Мы выполняем задачи различной сложности, вплоть до монтажа трансформаторных подстанций. К каждому объекту подходим основательно: сначала формируем надёжное основание, затем выполняем все последующие работы.",
+ l:["Подготовка основания: разработка траншей, заливка бетона и уплотнение грунта, в том числе под установку светофоров","Установка и настройка интеллектуальных светодиодных дисплеев с инфографикой","Индивидуальное строительство: полный цикл от эскизного проекта до готового к эксплуатации объекта"],
+ c:"По любым вопросам, а также для обсуждения нестандартных задач свяжитесь с нами.",
  a:S(`<rect y="212" width="600" height="88" fill="#222a30"/><rect y="212" width="600" height="3" fill="#39424a"/><g fill="none" stroke="#7fd3f5" stroke-width="2.5"><path class="dr" pathLength="100" d="M30 212V122L100 72L170 122V212Z"/><path class="dr" pathLength="100" d="M82 212V160H118V212"/><path class="dr" pathLength="100" d="M20 56H180M20 48V64M180 48V64"/></g><rect x="236" y="212" width="64" height="62" fill="#0e1215"/><rect class="fc" x="236" y="212" width="64" height="62" fill="#6b747c"/><g class="up"><rect x="264" y="82" width="6" height="130" fill="#59636b"/><rect x="250" y="34" width="34" height="56" rx="8" fill="#0a0c0e" stroke="#59636b" stroke-width="2.5"/><circle cx="267" cy="48" r="6" fill="#ff4d4d" opacity=".3"/><circle cx="267" cy="62" r="6" fill="#ffb020" opacity=".3"/><circle cx="267" cy="76" r="6" fill="#4be08a" class="beam"/></g><rect x="330" y="146" width="70" height="66" rx="4" fill="#2e373e" stroke="#59636b" stroke-width="2"/><path d="M326 148L365 126L404 148Z" fill="#39424a"/><rect x="344" y="170" width="18" height="42" fill="#1a2025"/><path d="M384 160l-9 16h8l-6 18 15-22h-8l6-12z" fill="#ffb020" class="beam"/><rect x="496" y="132" width="6" height="80" fill="#59636b"/><rect x="426" y="42" width="146" height="94" rx="8" fill="#0a0c0e" stroke="#3fbef0" stroke-width="2.5"/><rect x="444" y="54" width="70" height="6" rx="3" fill="#7fd3f5" opacity=".7"/><rect class="bar" x="444" y="84" width="20" height="40" fill="#3fbef0"/><rect class="bar" x="478" y="60" width="20" height="64" fill="#4be08a" style="animation-delay:.3s"/><rect class="bar" x="512" y="94" width="20" height="30" fill="#ffb020" style="animation-delay:.6s"/><rect class="bar" x="546" y="72" width="20" height="52" fill="#3fbef0" style="animation-delay:.9s"/>`)}
 ];
 const tabs=document.getElementById("tabs"),pn=document.getElementById("pn");
 tabs.innerHTML=sv.map((s,i)=>`<button class="tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="pn">${s.t}</button>`).join("");
 const tb=[...tabs.children];
 function pick(i,f){const s=sv[i];tb.forEach((t,j)=>{t.setAttribute("aria-selected",j===i);t.tabIndex=j===i?0:-1});
- pn.innerHTML=`<div class="art">${s.a}</div><div class="pb"><h3>${s.t}</h3><p>${s.x}</p>${s.g?`<ul class="tags">${s.g.map(g=>`<li>${g}</li>`).join("")}</ul>`:""}${s.l?`<ul class="ls">${s.l.map(i=>`<li>${i}</li>`).join("")}</ul>`:""}${s.c?`<p style="margin-top:1.3rem;color:var(--paper)">${s.c}</p><a class="btn p" style="margin-top:1rem" href="#contacts">Связаться</a>`:""}</div>`;
+ pn.innerHTML=`<div class="art">${s.a}</div><div class="pb"><h3>${s.t}</h3><p>${s.x}</p>${s.g?`<ul class="ls g2">${s.g.map(g=>`<li>${g}</li>`).join("")}</ul>`:""}${s.l?`<ul class="ls">${s.l.map(i=>`<li>${i}</li>`).join("")}</ul>`:""}${s.c?`<p style="margin-top:1.3rem;color:var(--paper)">${s.c}</p><a class="btn p" style="margin-top:1rem" href="#contacts">Связаться</a>`:""}</div>`;
  pn.classList.remove("sw");void pn.offsetWidth;pn.classList.add("sw");if(f)tb[i].focus()}
 tb.forEach((t,i)=>t.onclick=()=>pick(i));
 tabs.onkeydown=e=>{const c=tb.findIndex(t=>t.getAttribute("aria-selected")=="true");let n=null;
@@ -261,6 +267,8 @@ const h1=document.getElementById("h1");h1.innerHTML=h1.textContent.split(" ").ma
 const w=["Дорожная разметка","Знаки","Светофоры","Наружное освещение","Сети для камер","Комплексные задачи"];
 const row=w.map(x=>`<span>${x}</span>`).join("");document.getElementById("mq").innerHTML=row+row+row+row;
 document.getElementById("yr").textContent=new Date().getFullYear();
+// Анимации на паузе, пока блок не виден на экране
+if("IntersectionObserver"in window){const po=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("off",!e.isIntersecting)));[document.querySelector(".hero"),document.querySelector(".mq"),pn].forEach(el=>po.observe(el))}
 
 // Стаж и счётчики
 const y=new Date().getFullYear()-2011,l=y%100,d=y%10,yEl=document.getElementById("yrs");
