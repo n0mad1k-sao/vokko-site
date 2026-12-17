@@ -118,7 +118,7 @@ h2{font-size:clamp(2rem,5.2vw,3.9rem);margin-bottom:1rem;max-width:18ch}
 .rl{transform-box:fill-box;transform-origin:0 50%;animation:rl 8s ease-in-out infinite}@keyframes rl{0%,30%{transform:scaleX(0);opacity:1}44%,90%{transform:scaleX(1);opacity:1}97%,100%{transform:scaleX(1);opacity:0}}
 .pst{transform-box:fill-box;transform-origin:50% 100%;animation-duration:8s;animation-iteration-count:infinite;animation-timing-function:ease-out}
 .cr{animation:cr 7s linear infinite}@keyframes cr{from{transform:translateX(-150px)}to{transform:translateX(650px)}}
-.ls{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.7rem}.g2{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.6rem 1.5rem}.ls li{position:relative;padding-left:1.6rem;color:#c3c9ce;max-width:54ch}.ls li::before{content:"";position:absolute;left:0;top:.55em;width:.7rem;height:.7rem;border-radius:2px;background:var(--brand);box-shadow:0 0 10px var(--brand)}
+.ls{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.7rem}.ls li{position:relative;padding-left:1.6rem;color:#c3c9ce;max-width:54ch}.ls li::before{content:"";position:absolute;left:0;top:.55em;width:.7rem;height:.7rem;border-radius:2px;background:var(--brand);box-shadow:0 0 10px var(--brand)}
 @keyframes dash{to{stroke-dashoffset:-32}}
 
 
@@ -273,7 +273,7 @@ const tabs=document.getElementById("tabs"),pn=document.getElementById("pn");
 tabs.innerHTML=sv.map((s,i)=>`<button class="tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="pn">${s.t}</button>`).join("");
 const tb=[...tabs.children];
 function pick(i,f){const s=sv[i];tb.forEach((t,j)=>{t.setAttribute("aria-selected",j===i);t.tabIndex=j===i?0:-1});
- pn.innerHTML=`<div class="art">${s.a}</div><div class="pb"><h3>${s.t}</h3><p>${s.x}</p>${s.l?`<div class="pl"><b>${s.h||"Что входит"}</b><ul class="${s.l.some(i=>i.length>45)?"ls":"ls g2"}">${s.l.map(i=>`<li>${i}</li>`).join("")}</ul></div>`:""}${s.c?`<p class="cta">${s.c}</p><a class="btn p" href="#contacts">Связаться</a>`:""}</div><div class="ph3">${[1,2,3].map(n=>`<figure><img src="images/${s.k}-${n}.jpg" alt="${s.t}, фото ${n}" loading="lazy" onerror="this.remove()"></figure>`).join("")}</div>`;
+ pn.innerHTML=`<div class="art">${s.a}</div><div class="pb"><h3>${s.t}</h3><p>${s.x}</p>${s.l?`<div class="pl"><b>${s.h||"Что входит"}</b><ul class="ls">${s.l.map(i=>`<li>${i}</li>`).join("")}</ul></div>`:""}${s.c?`<p class="cta">${s.c}</p><a class="btn p" href="#contacts">Связаться</a>`:""}</div><div class="ph3">${[1,2,3].map(n=>`<figure><img src="images/${s.k}-${n}.jpg" alt="${s.t}, фото ${n}" loading="lazy" onerror="this.remove()"></figure>`).join("")}</div>`;
  pn.classList.remove("sw");void pn.offsetWidth;pn.classList.add("sw");if(f)tb[i].focus()}
 tb.forEach((t,i)=>t.onclick=()=>pick(i));
 tabs.onkeydown=e=>{const c=tb.findIndex(t=>t.getAttribute("aria-selected")=="true");let n=null;
